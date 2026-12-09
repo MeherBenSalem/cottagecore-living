@@ -90,7 +90,7 @@ client that screenshots the showcase world. Publishing (to CurseForge only) is
 push. It refuses a second release of the mod on the same day (Africa/Tunis), takes the jars from `releases/`, the
 GitHub Release or a build from source, and fails unless exactly the 8 jars are found. It needs the secrets
 `CURSEFORGE_TOKEN` (upload) and `CURSEFORGE_API_KEY` (Core API, for the same-day guard) and the variable
-`CURSEFORGE_ID`; until the variable is set a real release stops before building (a dry run only warns).
+`CURSEFORGE_ID` (the workflow falls back to project 1825792 when the variable is unset).
 `release/1.0.0/` keeps the notes of the original Forge-only 1.0.0 build.
 
 ---
