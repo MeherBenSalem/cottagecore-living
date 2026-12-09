@@ -12,7 +12,7 @@
 # release today (Africa/Tunis day), on CurseForge or in an earlier Publish run. A dry run only reports it.
 # It runs before building and again right before the upload, whatever the inputs below say.
 #
-# Repo secrets: CURSEFORGE_TOKEN (upload token), CURSEFORGE_API_KEY (Core API key, for the same-day guard)
+# Repo secrets: CURSEFORGE_TOKEN (upload token; CF_TOKEN also works), CURSEFORGE_API_KEY (Core API key, for the same-day guard; CF_API_KEY also works)
 # Repo variable: CURSEFORGE_ID (1825792); the workflow falls back to this ID if the variable is unset
 # The existing Modrinth project stays up as it is but gets no new versions.
 #
@@ -95,7 +95,7 @@ jobs:
       - name: Same-day guard
         env:
           CURSEFORGE_ID: ${{ vars.CURSEFORGE_ID || '1825792' }}
-          CURSEFORGE_API_KEY: ${{ secrets.CURSEFORGE_API_KEY }}
+          CURSEFORGE_API_KEY: ${{ secrets.CURSEFORGE_API_KEY || secrets.CF_API_KEY }}
           GITHUB_TOKEN: ${{ github.token }}
           PUBLISH_WORKFLOW: publish.yml
           UPLOAD_STEP: Upload CurseForge|Upload Modrinth + CurseForge
@@ -231,7 +231,7 @@ jobs:
         if: ${{ inputs.dry_run != 'true' }}
         env:
           CURSEFORGE_ID: ${{ vars.CURSEFORGE_ID || '1825792' }}
-          CURSEFORGE_API_KEY: ${{ secrets.CURSEFORGE_API_KEY }}
+          CURSEFORGE_API_KEY: ${{ secrets.CURSEFORGE_API_KEY || secrets.CF_API_KEY }}
           GITHUB_TOKEN: ${{ github.token }}
           PUBLISH_WORKFLOW: publish.yml
           UPLOAD_STEP: Upload CurseForge|Upload Modrinth + CurseForge
@@ -241,8 +241,8 @@ jobs:
       - name: Upload CurseForge
         if: ${{ inputs.dry_run != 'true' }}
         env:
-          CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
-          CURSEFORGE_API_KEY: ${{ secrets.CURSEFORGE_API_KEY }}
+          CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN || secrets.CF_TOKEN }}
+          CURSEFORGE_API_KEY: ${{ secrets.CURSEFORGE_API_KEY || secrets.CF_API_KEY }}
           CURSEFORGE_ID: ${{ vars.CURSEFORGE_ID || '1825792' }}
           VERSION: ${{ steps.ver.outputs.version }}
           JAR_LIST: ${{ steps.jars.outputs.list }}
